@@ -1,6 +1,7 @@
 import { useRef, useEffect } from 'react';
 
-export default function InputPanel({ text, onTextChange, onAnalyze, onClear, isLoading }) {
+export default function InputPanel({ text, onTextChange, onAnalyze, onClear, isLoading, modelReady }) {
+  const isDisabled = isLoading || !text || !modelReady;
   const textareaRef = useRef(null);
 
   useEffect(() => {
@@ -51,10 +52,10 @@ export default function InputPanel({ text, onTextChange, onAnalyze, onClear, isL
         </button>
         <button 
           onClick={onAnalyze} 
-          disabled={isLoading || !text}
+          disabled={isDisabled}
           className="glow-box"
         >
-          {isLoading ? 'ANALYZING...' : 'INITIATE SCAN [CTRL+ENTER]'}
+          {isLoading ? 'ANALYZING...' : !modelReady ? 'LOADING MODEL...' : 'INITIATE SCAN [CTRL+ENTER]'}
         </button>
       </div>
     </div>

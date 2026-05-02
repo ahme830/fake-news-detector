@@ -37,7 +37,7 @@ export default function ResultsDashboard({ results }) {
   };
 
   return (
-    <div className="dashboard" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <div className="dashboard fade-in-up" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       
       {/* Verdict Banner */}
       <div 
